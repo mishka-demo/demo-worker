@@ -1,0 +1,33 @@
+name: Deploy
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy to
+        required: true
+        type: string
+      fail:
+        description: Fail on purpose, to try a failed deploy
+        required: false
+        default: 'false'
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
+    steps:
+      - name: Deploy to nothing
+        env:
+          DEPLOY_ENVIRONMENT: ${{ inputs.environment }}
+          DEPLOY_FAIL: ${{ inputs.fail }}
+        run: |
+          echo "Deploying $GITHUB_SHA to $DEPLOY_ENVIRONMENT"
+          if [ "$DEPLOY_FAIL" = "true" ]; then
+            echo "fail is true, so this deploy fails on purpose"
+            exit 1
+          fi
