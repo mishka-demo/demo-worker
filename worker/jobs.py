@@ -5,6 +5,9 @@ class JobQueue:
     def __init__(self):
         self._jobs = deque()
 
+    def __len__(self):
+        return len(self._jobs)
+
     def push(self, job):
         self._jobs.append(job)
 
