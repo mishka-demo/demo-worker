@@ -1,4 +1,4 @@
-RETRY_TIMEOUT_SECONDS = 5
+RETRY_TIMEOUT_SECONDS = 30
 
 
 def should_retry(attempt: int) -> bool:
